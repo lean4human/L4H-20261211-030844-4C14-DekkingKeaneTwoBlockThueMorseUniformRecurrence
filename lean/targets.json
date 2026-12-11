@@ -24,6 +24,30 @@
           "value": "该猜想询问此不动点中每个已出现的有限因子是否以有界间隙反复出现，间隙上界可以随因子而异。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two recurrence equations at zero are identities and the third fixes position two. For length zero the occurrence is vacuous and a positive window length suffices. For positive lengths containment forces the window to cover every position of the factor.",
+        "correspondence": {
+          "conclusion": "Each occurring finite word admits a length bound such that every window of that length contains a complete occurrence beginning at or after the window start.",
+          "correspondence": "The seed and recurrences uniquely determine the source sequence. The finite letterwise equality is exactly contiguous occurrence, and the two natural inequalities exactly express containment in a window. The order of quantifiers permits the bound to depend on the word.",
+          "definitions": "Section 1 defines the substitution on consecutive disjoint pairs. Section 4, page 5 specifies the four outputs, the two-zero seed and the three natural-index recurrence equations.",
+          "hypotheses": "The target fixes a Boolean-valued sequence with both initial letters false and the three displayed recurrences for every natural index. Recurrence is required only for finite words that occur in this sequence.",
+          "reviewer": "site-review-v7Fq1fPApy33FKSGEWgOFyObCRQYOTBtMgj2Msavnu0",
+          "scope": "The statement concerns Conjecture 3 of the first arXiv version and the designated two-zero seed. The neighboring conjectures concern mirror invariance, complexity and frequencies, with separate original locations.",
+          "source_statement": "The original explicit question is Conjecture 3 in Section 4, page 6 of arXiv version one: uniform recurrence of the fixed point beginning with two zeros."
+        },
+        "dependencies": "The statement depends on Mathlib natural numbers, Boolean complement, finite index types and elementary arithmetic. The original Conjecture 4 density result provides no conclusion about recurrence of arbitrary finite factors.",
+        "domains": "The sequence is indexed by all natural numbers and takes Boolean values. Each finite word of natural length is represented by its function on the corresponding finite index type.",
+        "evidence": {
+          "audit_sha256": "08fee19514b2e02ed35367bdcd4cd1ca6951ea076d7c8e71da9b13752843c6d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "171279c973f55748914cf09dddeaec26a9e55eb3b323a8c1a50b22ff20339384"
+        },
+        "nonvacuity": "At every index at least two, the applicable recurrence uses a strictly smaller index. Recursion from the two fixed letters constructs a unique infinite word, and its finite prefixes provide actual occurrence hypotheses.",
+        "preparer": "site-publication-952e35ecaaf422504c8fad1197bcb2d293685139",
+        "reviewer": "site-review-v7Fq1fPApy33FKSGEWgOFyObCRQYOTBtMgj2Msavnu0",
+        "source_sha256": "e77d00c35abcc6047d12fd155916011ab4eb98466468baa648a700c14bd0b164",
+        "target_digest": "952729aa4da1e8d4603105dbd167347fcd1703edd83ac59b7b3a2b7ab6ee9c17"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "952e35ecaaf422504c8fad1197bcb2d293685139",
         "sha256": "e77d00c35abcc6047d12fd155916011ab4eb98466468baa648a700c14bd0b164"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "952729aa4da1e8d4603105dbd167347fcd1703edd83ac59b7b3a2b7ab6ee9c17"
     }
   }
