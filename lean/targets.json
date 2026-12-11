@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030844-4C14-DekkingKeaneTwoBlockThueMorseUniformRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the two-block substitution given by\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\nLet $x=x^{(00)}=x_0x_1\\cdots$ be its infinite fixed point beginning with $00$. Equivalently, $x_0=x_1=0$ and\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}\\qquad(n\\ge 0).$$\n\nIs $x$ uniformly recurrent? More explicitly, let $w$ be any finite binary word of length $m$ that occurs as a contiguous factor of $x$. Does there exist a length $L$, depending on $w$, such that every length-$L$ factor of $x$ contains an occurrence of $w$ entirely within it?",
+          "title": "Uniform recurrence of the two-block Thue–Morse fixed point (Dekking–Keane, Conjecture 3, v1)",
+          "value": "The conjecture asks whether each finite factor that appears in this fixed point appears with bounded gaps, where the bound may depend on the factor."
+        },
+        "zh": {
+          "statement": "考虑如下二字母块替换。\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\n令 $x=x^{(00)}=x_0x_1\\cdots$ 为该替换以 $00$ 开头的无限不动点。等价地，$x_0=x_1=0$，并且满足\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}\\qquad(n\\ge 0).$$\n\n序列 $x$ 是否一致复现？具体而言，任取一个在 $x$ 中作为连续因子出现的长度为 $m$ 的有限二元词 $w$。是否存在一个可依赖于 $w$ 的长度 $L$，使得 $x$ 的每个长度为 $L$ 的因子都完整包含至少一次 $w$ 的出现？",
+          "title": "Thue–Morse 二字母块替换不动点的一致复现（Dekking–Keane 猜想 3，v1）",
+          "value": "该猜想询问此不动点中每个已出现的有限因子是否以有界间隙反复出现，间隙上界可以随因子而异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Dekking",
+          "Mike Keane"
+        ],
+        "locator": "Section 4 of arXiv preprint 2202.13548v1. Conjecture 3 is on page 6. The substitution table, initial pair and fixed-point recurrences are on page 5.",
+        "path": "README.md",
+        "prior_credit": "Michel Dekking and Mike Keane pose the uniform recurrence of the fixed point beginning with two zeros as Conjecture 3. Michel Dekking 与 Mike Keane 在猜想 3 中提出以两个零开头的不动点的一致复现问题。",
+        "revision": "952e35ecaaf422504c8fad1197bcb2d293685139",
+        "sha256": "e77d00c35abcc6047d12fd155916011ab4eb98466468baa648a700c14bd0b164"
+      },
+      "state": "preparing",
+      "target_digest": "952729aa4da1e8d4603105dbd167347fcd1703edd83ac59b7b3a2b7ab6ee9c17"
+    }
+  }
 }
