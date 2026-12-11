@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to zero the first and second relations are identities. The third gives the complement of the second seed letter at position two.",
+      "clause": "substitution-table",
+      "conclusion": "The three equations impose exactly the substitution image at output positions three times n, three times n plus one, and three times n plus two.",
+      "definitions": "The output block for a binary pair a,b is a,b,complement of b. Each of the four rows of the paper table follows from these three output coordinates.",
+      "dependencies": "The encoding uses natural arithmetic and the Boolean complement from Mathlib. It requires no extra substitution convention or frequency assumption.",
+      "hypotheses": "The underlying sequence is Boolean valued, so the four input pairs exhaust the alphabet. Disjoint pairs start at even positions.",
+      "nonvacuity": "The rule allows a fixed point with any prescribed binary seed by determining each index at least two from smaller indices. The frozen seed selects the source word.",
+      "quantifiers": "The universal natural index n ranges over every disjoint input pair, starting from the pair at positions zero and one.",
+      "scope_and_credit": "The table appears in Section 4 on page 5 of Dekking and Keane, arXiv version one. The frozen table preserves that version exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial equations fix positions zero and one. At position two the complement of the second seed value gives one. The recurrences at index zero are compatible with both initial values.",
+      "clause": "specified-fixed-point",
+      "conclusion": "For each index at least two the input index in the applicable recurrence is smaller. Strong induction gives uniqueness and recursion gives existence, so the existential sequence expresses the designated fixed point.",
+      "definitions": "The two initial zeros are false in Lean, and the displayed complement is Bool.not. The three equations together characterize the fixed point with this seed.",
+      "dependencies": "There is no need for a separate assumption of convergence or eventual periodicity. The related pinned frequency module confirms the same recursion but its density conclusion is irrelevant to this definition.",
+      "hypotheses": "Both seed coordinates and all three recurrences must hold simultaneously. At indices at least two the residue class modulo three determines the equation to apply.",
+      "nonvacuity": "The paper constructs the word by expanding the prefix 001110 with the truncated substitution. The decreasing-index construction independently explains why the initial conditions are consistent.",
+      "quantifiers": "There exists a single right-infinite Boolean sequence subject to the two initial values and to the three equations at every natural index.",
+      "scope_and_credit": "The authors name the fixed point with prefix two zeros in Section 4 on page 5. Conjecture 3 refers to this particular word in version one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty word, the Fin zero condition is vacuous and one may choose a positive window length and the occurrence start equal to the window start. For positive length, the inequalities force the window to be at least as long as the word.",
+      "clause": "uniform-recurrence",
+      "conclusion": "The required occurrence begins at or after the window start and ends at or before its exclusive end. Thus every window of the chosen length contains the whole word, which is the positive uniform recurrence conjecture.",
+      "definitions": "Occurrence means equality of every letter indexed by Fin m. A window starting at s has positions from s through s plus L minus one when L is positive.",
+      "dependencies": "The conclusion is expressed only with natural positions, finite words and equality of letters. It does not require a density limit, a common bound for different words, or a result about other seeds.",
+      "hypotheses": "The antecedent requires an actual contiguous occurrence at a natural start a. It correctly restricts the assertion to the language of the designated word.",
+      "nonvacuity": "Nonempty examples occur already in the fixed seed, and all finite prefixes are eligible words. The antecedent therefore imposes genuine bounded-gap obligations beyond empty occurrences.",
+      "quantifiers": "For every natural length and every binary word of that length, an occurrence implies that there exists a window length depending on the word, for every window start there exists an occurrence start.",
+      "scope_and_credit": "Page 6 of version one explicitly labels uniform recurrence of the fixed point as Conjecture 3. The assertion is registered as an open question and is independent of the neighboring single-letter frequency conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural indices exclude negative starts. The empty word has no letter positions and occurs at every natural start, making the zero-length case consistent with the prose.",
+      "clause": "binary-domains-and-boundaries",
+      "conclusion": "The inequalities and finite-index equalities implement the full-window convention, including windows starting at zero and occurrences ending exactly at the exclusive window end.",
+      "definitions": "Natural numbers encode the nonnegative zero-based positions, Bool encodes the two letters, and Fin m encodes exactly the positions of an m-letter word.",
+      "dependencies": "No axiom about frequencies, recurrence of a shifted sequence, or stability of substitution iterates is needed for the specified domains and conventions.",
+      "hypotheses": "The recurrence is applied at consecutive disjoint pairs from position zero. The recurrence, initial conditions and occurrence hypothesis express every assumption in the frozen manuscript.",
+      "nonvacuity": "The seed and strict index decrease give an infinite sequence with both alphabet letters appearing near its start. All natural window starts are therefore meaningful.",
+      "quantifiers": "All sequence indices, word lengths, occurrence starts and window lengths range over natural numbers. The letterwise quantifier ranges over all valid positions within the chosen word.",
+      "scope_and_credit": "Section 1 defines concatenation over disjoint pairs, Section 4 gives the zero-based recurrence, and Conjecture 3 is the independent original question attributed to Dekking and Keane.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "171279c973f55748914cf09dddeaec26a9e55eb3b323a8c1a50b22ff20339384",
+  "repository": "lean4human/L4H-20261211-030844-4C14-DekkingKeaneTwoBlockThueMorseUniformRecurrence",
+  "reviewer_operation": "site-review-v7Fq1fPApy33FKSGEWgOFyObCRQYOTBtMgj2Msavnu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the first arXiv version, Section 1 and Section 4, pages 5 and 6. The frozen original manuscript states the precise four-row substitution, the consecutive disjoint input-pair convention, the two-zero seed and the equivalent recurrences. The positive conclusion of Conjecture 3 is expressed as a universal condition on every occurring finite binary word with a bound that can depend on the word and must work for every window start. The four anchored clauses cover the entire frozen statement and its assumptions, including the empty word. Both publication translations preserve this mathematical content. The attribution to Michel Dekking and Mike Keane and the location of this independent numbered conjecture are correct.",
+  "source_digest": "e77d00c35abcc6047d12fd155916011ab4eb98466468baa648a700c14bd0b164",
+  "target_id": "proposition"
+}
